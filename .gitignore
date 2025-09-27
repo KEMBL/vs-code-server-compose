@@ -1,0 +1,4 @@
+.ssh/
+temp/
+*.env
+vscode_storage/

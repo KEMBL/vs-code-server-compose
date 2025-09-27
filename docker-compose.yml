@@ -1,0 +1,30 @@
+services:
+  vscode-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: vscode-server
+    restart: unless-stopped
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=${TIME_ZONE:?set your time zone in your env}
+      - PASSWORD=${VS_SERVER_PASSWORD:?set a strong password in your env}
+      - DEFAULT_WORKSPACE=/config/workspace
+        # Optional: override which user to use; we default to "node"
+      - USERNAME=${VS_SERVER_USERNAME:?set a username in your env}
+    ports:
+      - "${VS_SERVER_SSH_PORT}:22"
+    volumes:
+      - ./vscode_storage/config:/config                     # Persist user workspace and config
+      - ./vscode_storage/ssh:/etc/ssh                       # Persist SSH host keys      
+      - ./vscode-install-extensions.sh:/usr/local/bin/vscode-install-extensions.sh:ro
+      # volume below is needed because otherwise install of redhat.vscode-xml fails
+      # also it does not contain any user data, so it's safe to share it between multiple containers
+      - vscode-server:/home/node/.vscode-server             # Persist VS Code server installation and extensions
+      - "${WORK_PROJECTS_FOLDER}:/home/node/sources"        # path to your projects with which you are working
+      # Docker socket for Docker-in-Docker (Linux/Mac hosts only)
+      # - /var/run/docker.sock:/var/run/docker.sock
+
+volumes:
+  vscode-server:

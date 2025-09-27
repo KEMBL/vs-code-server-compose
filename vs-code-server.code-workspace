@@ -1,0 +1,18 @@
+{
+  "folders": [
+    {
+      "path": "."
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "vscode_storage": true
+    },
+    "files.eol": "\n",
+    "github.copilot.chat.codeGeneration.useInstructionFiles": true,
+    "editor.copyWithSyntaxHighlighting": false,
+    "debug.console.collapseIdenticalLines": false,
+    "github.copilot.editor.enableCodeActions": true,
+    "github.copilot.chat.localeOverride": "en-US"
+  }
+}
